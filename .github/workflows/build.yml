@@ -3,6 +3,7 @@ on:
   pull_request:
     branches:
       - dasharo-25.12
+      - capsules-v2-25.12
   push:
     branches:
       - dasharo-25.12
