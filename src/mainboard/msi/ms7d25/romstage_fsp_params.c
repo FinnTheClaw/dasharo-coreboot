@@ -80,6 +80,7 @@ void mainboard_memory_init_params(FSPM_UPD *memupd)
 	memupd->FspmConfig.DmiAspm = 0;
 	memupd->FspmConfig.DmiAspmCtrl = 0;
 	memupd->FspmConfig.SkipExtGfxScan = 0;
+	memupd->FspmConfig.EnableAbove4GBMmio = 1;
 
 	memupd->FspmConfig.PchHdaAudioLinkHdaEnable = 1;
 	memupd->FspmConfig.PchHdaSdiEnable[0] = 1;
