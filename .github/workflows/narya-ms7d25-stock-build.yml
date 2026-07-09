@@ -1,0 +1,37 @@
+name: Narya MS-7D25 Stock ROM Build
+
+on:
+  push:
+    branches:
+      - narya-ms7d25-stock-build-artifact
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Build MSI MS-7D25 DDR5 ROM
+        run: ./build.sh z690a_ddr5
+
+      - name: Collect artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p artifact
+          cp build/coreboot.rom artifact/coreboot.rom
+          cp msi_ms7d25_*.rom artifact/
+          cp msi_ms7d25_*.rom.sha256 artifact/
+          sha256sum artifact/coreboot.rom > artifact/coreboot.rom.sha256
+          ls -lh artifact
+
+      - name: Upload ROM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: narya-ms7d25-ddr5-stock-rom
+          path: artifact/
+          retention-days: 7
